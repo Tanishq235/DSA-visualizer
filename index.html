@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DSA Visualizer — Sorting Algorithms</title>
+<meta name="description" content="Interactive sorting algorithm visualizer for Bubble, Merge, and Quick Sort." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo"></div>
+      <h1>DSA Visualizer</h1>
+    </div>
+    <p class="tagline">Sorting algorithms, visualized step-by-step</p>
+  </header>
+
+  <nav class="tabs glass">
+    <button class="tab-btn active" data-tab="visualizer">Visualizer</button>
+    <button class="tab-btn" data-tab="info">Algorithm Info</button>
+  </nav>
+
+  <main class="container">
+    <div id="tab-visualizer" class="tab-panel active">
+    <section class="panel controls glass">
+      <div class="control-group">
+        <label for="algorithm">Algorithm</label>
+        <select id="algorithm">
+          <option value="bubble">Bubble Sort</option>
+          <option value="insertion">Insertion Sort</option>
+          <option value="selection">Selection Sort</option>
+          <option value="merge">Merge Sort</option>
+          <option value="quick">Quick Sort</option>
+          <option value="heap">Heap Sort</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="size">Array Size: <span id="sizeValue">50</span></label>
+        <input type="range" id="size" min="10" max="100" value="50" />
+      </div>
+
+      <div class="control-group">
+        <label for="speed">Speed: <span id="speedValue">5</span></label>
+        <input type="range" id="speed" min="1" max="10" value="5" />
+      </div>
+
+      <div class="control-group full-row">
+        <label for="customInput">Custom Array (comma-separated, 1–100)</label>
+        <div class="custom-row">
+          <input type="text" id="customInput" placeholder="e.g. 30, 80, 15, 60, 45" />
+          <button id="applyCustomBtn" class="btn btn-secondary">Apply</button>
+        </div>
+        <span id="customError" class="error-text"></span>
+      </div>
+
+      <div class="control-group buttons">
+        <button id="generateBtn" class="btn btn-secondary">New Array</button>
+        <button id="startBtn" class="btn btn-primary">Start</button>
+        <button id="pauseBtn" class="btn btn-ghost" disabled>Pause</button>
+        <button id="resetBtn" class="btn btn-ghost">Reset</button>
+      </div>
+    </section>
+
+    <section class="info glass">
+      <div class="info-item">
+        <span class="info-label">Time Complexity</span>
+        <span id="complexity" class="info-value">O(n²)</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Comparisons</span>
+        <span id="comparisons" class="info-value">0</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Swaps</span>
+        <span id="swaps" class="info-value">0</span>
+      </div>
+      <div class="info-item info-status">
+        <span class="info-label">Status</span>
+        <span id="status" class="info-value">Idle</span>
+      </div>
+    </section>
+
+    <section class="visualizer glass" id="visualizer">
+      <div class="bars" id="bars"></div>
+    </section>
+
+    <section class="legend">
+      <span class="legend-item"><i class="dot dot-default"></i> Unsorted</span>
+      <span class="legend-item"><i class="dot dot-compare"></i> Comparing</span>
+      <span class="legend-item"><i class="dot dot-swap"></i> Swapping</span>
+      <span class="legend-item"><i class="dot dot-pivot"></i> Pivot</span>
+      <span class="legend-item"><i class="dot dot-sorted"></i> Sorted</span>
+    </section>
+    </div>
+
+    <div id="tab-info" class="tab-panel">
+      <section class="panel glass info-intro">
+        <h2>Sorting Algorithms Explained</h2>
+        <p>Each card describes how the algorithm works, its complexity, and a step-by-step diagram.</p>
+      </section>
+
+      <div class="algo-grid">
+        <article class="algo-card glass">
+          <h3>🫧 Bubble Sort</h3>
+          <p class="algo-desc">Repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order. After each pass, the largest unsorted element "bubbles" up to its final position at the end. The algorithm continues until a full pass occurs with no swaps.</p>
+
+          <h4 class="algo-section">⚙️ How it works</h4>
+          <ol class="algo-steps">
+            <li>Start at the beginning of the array.</li>
+            <li>Compare each adjacent pair of elements.</li>
+            <li>If the left element is greater than the right, swap them.</li>
+            <li>After one full pass, the largest element is at the end.</li>
+            <li>Repeat for the remaining unsorted portion until no swaps occur.</li>
+          </ol>
+
+          <h4 class="algo-section">📜 Pseudocode</h4>
+          <pre class="algo-code">for i = 0 to n-1
+  swapped = false
+  for j = 0 to n-i-2
+    if arr[j] &gt; arr[j+1]
+      swap(arr[j], arr[j+1])
+      swapped = true
+  if not swapped: break</pre>
+
+          <ul class="algo-meta">
+            <li><b>Best:</b> O(n)</li><li><b>Avg / Worst:</b> O(n²)</li>
+            <li><b>Space:</b> O(1)</li><li><b>Stable:</b> Yes</li><li><b>In-place:</b> Yes</li>
+          </ul>
+
+          <h4 class="algo-section">📊 Step-by-step diagram</h4>
+          <pre class="algo-diagram">Pass 1: [<u>5 3</u> 8 4 2] → [3 <u>5 8</u> 4 2] → [3 5 <u>8 4</u> 2] → [3 5 4 <u>8 2</u>] → [3 5 4 2 <b>8</b>]
+Pass 2: [3 5 4 2 8] → [3 4 2 <b>5 8</b>]
+Pass 3: [3 4 2 5 8] → [3 2 <b>4 5 8</b>]
+Pass 4: [2 <b>3 4 5 8</b>]   ✓ sorted</pre>
+
+          <div class="algo-pros-cons">
+            <div class="pros"><b>✅ Pros</b><ul><li>Very simple to understand &amp; implement</li><li>Stable &amp; in-place</li><li>Detects already-sorted input in O(n)</li></ul></div>
+            <div class="cons"><b>❌ Cons</b><ul><li>Extremely slow on large arrays</li><li>Many redundant comparisons</li></ul></div>
+          </div>
+          <p class="algo-use"><b>🎯 Use when:</b> teaching sorting basics or sorting tiny / nearly-sorted arrays.</p>
+        </article>
+
+        <article class="algo-card glass">
+          <h3>📥 Insertion Sort</h3>
+          <p class="algo-desc">Builds the sorted array one item at a time by taking the next element and inserting it into its correct position among the already sorted elements — exactly how most people sort playing cards in their hand.</p>
+
+          <h4 class="algo-section">⚙️ How it works</h4>
+          <ol class="algo-steps">
+            <li>Treat the first element as a sorted sub-array.</li>
+            <li>Pick the next element (the "key").</li>
+            <li>Shift all larger elements in the sorted portion one position to the right.</li>
+            <li>Insert the key into its correct slot.</li>
+            <li>Repeat until the array is fully sorted.</li>
+          </ol>
+
+          <h4 class="algo-section">📜 Pseudocode</h4>
+          <pre class="algo-code">for i = 1 to n-1
+  key = arr[i]
+  j = i - 1
+  while j &gt;= 0 and arr[j] &gt; key
+    arr[j+1] = arr[j]
+    j = j - 1
+  arr[j+1] = key</pre>
+
+          <ul class="algo-meta">
+            <li><b>Best:</b> O(n)</li><li><b>Avg / Worst:</b> O(n²)</li>
+            <li><b>Space:</b> O(1)</li><li><b>Stable:</b> Yes</li><li><b>In-place:</b> Yes</li>
+          </ul>
+
+          <h4 class="algo-section">📊 Step-by-step diagram</h4>
+          <pre class="algo-diagram">Start:    [<b>5</b> | 3 8 4 2]
+Insert 3: [<b>3 5</b> | 8 4 2]
+Insert 8: [<b>3 5 8</b> | 4 2]
+Insert 4: [<b>3 4 5 8</b> | 2]
+Insert 2: [<b>2 3 4 5 8</b>]   ✓ sorted</pre>
+
+          <div class="algo-pros-cons">
+            <div class="pros"><b>✅ Pros</b><ul><li>Excellent on small or nearly-sorted data</li><li>Stable, in-place, online (sorts as data arrives)</li><li>Low overhead</li></ul></div>
+            <div class="cons"><b>❌ Cons</b><ul><li>O(n²) on large arrays</li><li>Lots of element shifting</li></ul></div>
+          </div>
+          <p class="algo-use"><b>🎯 Use when:</b> data is small (≤ ~20 elements) or almost sorted. Often used as the base case inside hybrid sorts (e.g. Timsort).</p>
+        </article>
+
+        <article class="algo-card glass">
+          <h3>🎯 Selection Sort</h3>
+          <p class="algo-desc">Divides the array into a sorted prefix and an unsorted suffix. On each pass it scans the unsorted region for the smallest element and swaps it to the front of that region.</p>
+
+          <h4 class="algo-section">⚙️ How it works</h4>
+          <ol class="algo-steps">
+            <li>Find the minimum element in the unsorted portion.</li>
+            <li>Swap it with the first unsorted element.</li>
+            <li>Move the boundary of the sorted region one position right.</li>
+            <li>Repeat until the entire array is sorted.</li>
+          </ol>
+
+          <h4 class="algo-section">📜 Pseudocode</h4>
+          <pre class="algo-code">for i = 0 to n-1
+  minIdx = i
+  for j = i+1 to n-1
+    if arr[j] &lt; arr[minIdx]
+      minIdx = j
+  swap(arr[i], arr[minIdx])</pre>
+
+          <ul class="algo-meta">
+            <li><b>Best/Avg/Worst:</b> O(n²)</li>
+            <li><b>Space:</b> O(1)</li><li><b>Stable:</b> No</li><li><b>In-place:</b> Yes</li>
+          </ul>
+
+          <h4 class="algo-section">📊 Step-by-step diagram</h4>
+          <pre class="algo-diagram">[5 3 8 4 <b>2</b>] swap 5,2 → [<b>2</b> | 3 8 4 5]
+[<b>3</b> 8 4 5]  min is 3   → [2 <b>3</b> | 8 4 5]
+[8 <b>4</b> 5]    swap 8,4   → [2 3 <b>4</b> | 8 5]
+[8 <b>5</b>]      swap 8,5   → [2 3 4 <b>5</b> | 8]
+                            → [2 3 4 5 <b>8</b>]  ✓</pre>
+
+          <div class="algo-pros-cons">
+            <div class="pros"><b>✅ Pros</b><ul><li>Minimum number of swaps (≤ n−1)</li><li>Simple, predictable behavior</li></ul></div>
+            <div class="cons"><b>❌ Cons</b><ul><li>Always O(n²) — even on sorted input</li><li>Not stable</li></ul></div>
+          </div>
+          <p class="algo-use"><b>🎯 Use when:</b> writes/swaps are very expensive (e.g. flash memory) and the array is small.</p>
+        </article>
+
+        <article class="algo-card glass">
+          <h3>🔀 Merge Sort</h3>
+          <p class="algo-desc">A classic divide-and-conquer algorithm. It recursively splits the array in half until each piece has one element, then merges the pieces back together in sorted order. Guaranteed O(n log n) time in every case.</p>
+
+          <h4 class="algo-section">⚙️ How it works</h4>
+          <ol class="algo-steps">
+            <li><b>Divide:</b> split the array into two halves at the midpoint.</li>
+            <li><b>Conquer:</b> recursively merge-sort each half.</li>
+            <li><b>Combine:</b> merge the two sorted halves by repeatedly taking the smaller front element.</li>
+          </ol>
+
+          <h4 class="algo-section">📜 Pseudocode</h4>
+          <pre class="algo-code">mergeSort(arr, l, r):
+  if l &lt; r
+    m = (l + r) / 2
+    mergeSort(arr, l, m)
+    mergeSort(arr, m+1, r)
+    merge(arr, l, m, r)</pre>
+
+          <ul class="algo-meta">
+            <li><b>Best/Avg/Worst:</b> O(n log n)</li>
+            <li><b>Space:</b> O(n)</li><li><b>Stable:</b> Yes</li><li><b>In-place:</b> No</li>
+          </ul>
+
+          <h4 class="algo-section">📊 Step-by-step diagram</h4>
+          <pre class="algo-diagram">         [5 3 8 4 2 7]
+            /        \
+       [5 3 8]    [4 2 7]
+        /  \        /  \
+     [5 3] [8]   [4 2] [7]
+      / \         / \
+    [5][3]      [4][2]
+      \ /         \ /
+     [3 5]       [2 4]
+        \  /       \  /
+      [3 5 8]    [2 4 7]
+            \        /
+         [2 3 4 5 7 8]  ✓</pre>
+
+          <div class="algo-pros-cons">
+            <div class="pros"><b>✅ Pros</b><ul><li>Guaranteed O(n log n) — no worst-case blow-up</li><li>Stable, great for linked lists</li><li>Parallelizable</li></ul></div>
+            <div class="cons"><b>❌ Cons</b><ul><li>Needs O(n) extra memory</li><li>Recursion overhead on small inputs</li></ul></div>
+          </div>
+          <p class="algo-use"><b>🎯 Use when:</b> stable sorting is required, sorting linked lists, or sorting huge data sets that don't fit in memory (external sort).</p>
+        </article>
+
+        <article class="algo-card glass">
+          <h3>⚡ Quick Sort</h3>
+          <p class="algo-desc">A divide-and-conquer algorithm that picks a "pivot" element and partitions the array so all smaller elements are on its left and all larger on its right. It then recursively sorts each partition. Usually the fastest general-purpose comparison sort in practice.</p>
+
+          <h4 class="algo-section">⚙️ How it works</h4>
+          <ol class="algo-steps">
+            <li>Choose a pivot (e.g. last element, random, or median-of-three).</li>
+            <li>Partition: rearrange so smaller elements go left, larger go right.</li>
+            <li>The pivot lands in its final sorted position.</li>
+            <li>Recursively quicksort the left and right partitions.</li>
+          </ol>
+
+          <h4 class="algo-section">📜 Pseudocode</h4>
+          <pre class="algo-code">quickSort(arr, low, high):
+  if low &lt; high
+    p = partition(arr, low, high)
+    quickSort(arr, low, p-1)
+    quickSort(arr, p+1, high)</pre>
+
+          <ul class="algo-meta">
+            <li><b>Best/Avg:</b> O(n log n)</li><li><b>Worst:</b> O(n²)</li>
+            <li><b>Space:</b> O(log n)</li><li><b>Stable:</b> No</li><li><b>In-place:</b> Yes</li>
+          </ul>
+
+          <h4 class="algo-section">📊 Step-by-step diagram</h4>
+          <pre class="algo-diagram">[5 3 8 4 2 <b>7</b>]   pivot = 7
+ → [5 3 4 2] | <b>7</b> | [8]
+[5 3 4 <b>2</b>]      pivot = 2
+ → [] | <b>2</b> | [5 3 4]
+[5 3 <b>4</b>]        pivot = 4
+ → [3] | <b>4</b> | [5]
+Combine → [2 3 4 5 7 8]  ✓</pre>
+
+          <div class="algo-pros-cons">
+            <div class="pros"><b>✅ Pros</b><ul><li>Very fast in practice — great cache locality</li><li>In-place, low memory overhead</li></ul></div>
+            <div class="cons"><b>❌ Cons</b><ul><li>O(n²) worst case (bad pivots)</li><li>Not stable</li><li>Recursive — risk of stack overflow on deep recursion</li></ul></div>
+          </div>
+          <p class="algo-use"><b>🎯 Use when:</b> general-purpose in-memory sorting where stability is not required (basis of most language standard sorts).</p>
+        </article>
+
+        <article class="algo-card glass">
+          <h3>🌲 Heap Sort</h3>
+          <p class="algo-desc">Uses a binary max-heap data structure. First it transforms the array into a max-heap (where each parent ≥ its children), then repeatedly extracts the maximum (root) and places it at the end of the array, shrinking the heap each time.</p>
+
+          <h4 class="algo-section">⚙️ How it works</h4>
+          <ol class="algo-steps">
+            <li><b>Build max-heap:</b> heapify the array bottom-up so the largest element is at index 0.</li>
+            <li>Swap the root (largest) with the last element of the heap.</li>
+            <li>Reduce the heap size by 1 (the swapped element is now in its final position).</li>
+            <li>Re-heapify the root to restore the max-heap property.</li>
+            <li>Repeat until the heap is empty.</li>
+          </ol>
+
+          <h4 class="algo-section">📜 Pseudocode</h4>
+          <pre class="algo-code">heapSort(arr):
+  buildMaxHeap(arr)
+  for i = n-1 down to 1
+    swap(arr[0], arr[i])
+    heapify(arr, 0, i)   // size = i</pre>
+
+          <ul class="algo-meta">
+            <li><b>Best/Avg/Worst:</b> O(n log n)</li>
+            <li><b>Space:</b> O(1)</li><li><b>Stable:</b> No</li><li><b>In-place:</b> Yes</li>
+          </ul>
+
+          <h4 class="algo-section">📊 Step-by-step diagram</h4>
+          <pre class="algo-diagram">Array: [5 3 8 4 2 7]
+
+Max-heap:
+        8
+       / \
+      4   7
+     / \ /
+    3  2 5
+
+Swap root↔last → [5 4 7 3 2 | <b>8</b>]
+Heapify        → [7 4 5 3 2]
+Swap           → [2 4 5 3 | <b>7 8</b>]
+... continue ... → [<b>2 3 4 5 7 8</b>]  ✓</pre>
+
+          <div class="algo-pros-cons">
+            <div class="pros"><b>✅ Pros</b><ul><li>Guaranteed O(n log n) — no worst case</li><li>In-place, O(1) extra memory</li></ul></div>
+            <div class="cons"><b>❌ Cons</b><ul><li>Not stable</li><li>Poor cache performance vs. quicksort</li><li>Slower in practice than quicksort</li></ul></div>
+          </div>
+          <p class="algo-use"><b>🎯 Use when:</b> you need guaranteed O(n log n) with O(1) memory, or for implementing priority queues.</p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Built with vanilla HTML, CSS &amp; JavaScript ⚡</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
